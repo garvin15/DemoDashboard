@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────────────────── */
+@layer base {
+  * { -webkit-font-smoothing: antialiased; }
+  body {
+    @apply bg-app text-gray-800 font-sans;
+  }
+  .dark body {
+    @apply bg-app-dark text-slate-300;
+  }
+}
+
+/* ─── KPI Card ──────────────────────────────────────────────────── */
+@layer components {
+  .kpi {
+    @apply relative bg-white dark:bg-surface-dark rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-slate-700
+           transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md overflow-hidden;
+  }
+  .kpi::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-1 bg-brand rounded-l-2xl;
+  }
+  .kpi-label {
+    @apply text-[10px] uppercase tracking-widest font-semibold text-gray-400 dark:text-slate-500 mt-1;
+  }
+  .kpi-value {
+    @apply text-2xl font-extrabold text-gray-900 dark:text-slate-100 mt-1;
+  }
+  .kpi-icon {
+    @apply text-2xl mb-1;
+  }
+
+  /* ─── Card panel ────────────────────────────────────────────── */
+  .card {
+    @apply bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700;
+  }
+  .card-accent {
+    @apply border-t-4 border-t-wood;
+  }
+
+  /* ─── Status / generic badge ────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider;
+  }
+  .badge-warning  { @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400; }
+  .badge-info     { @apply bg-blue-100   text-blue-800   dark:bg-blue-900/30   dark:text-blue-400;   }
+  .badge-brand    { @apply bg-blue-100   text-blue-700   dark:bg-blue-900/30   dark:text-blue-400;   }
+  .badge-success  { @apply bg-green-100  text-green-800  dark:bg-green-900/30  dark:text-green-400;  }
+  .badge-danger   { @apply bg-red-100    text-red-700    dark:bg-red-900/30    dark:text-red-400;    }
+  .badge-muted    { @apply bg-gray-100   text-gray-600   dark:bg-slate-700     dark:text-slate-400;  }
+
+  /* ─── Buttons ───────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium
+           transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-hover focus:ring-brand;
+  }
+  .btn-secondary {
+    @apply btn bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-200
+           dark:hover:bg-slate-600 focus:ring-gray-300;
+  }
+  .btn-danger {
+    @apply btn bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400
+           dark:hover:bg-red-900/40 focus:ring-red-300;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-100
+           dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700 px-2 py-1.5 focus:ring-gray-300;
+  }
+
+  /* ─── Data table ────────────────────────────────────────────── */
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+  table.data {
+    @apply w-full text-sm border-collapse;
+  }
+  table.data thead th {
+    @apply text-[10px] uppercase tracking-wider font-semibold text-gray-400 dark:text-slate-500
+           bg-wood-pale dark:bg-slate-800 px-4 py-3 text-left whitespace-nowrap;
+  }
+  table.data tbody tr {
+    @apply border-t border-gray-100 dark:border-slate-700
+           hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-all duration-300;
+  }
+  table.data tbody td {
+    @apply px-4 py-3 text-gray-700 dark:text-slate-300 whitespace-nowrap;
+  }
+
+  /* ─── Form fields ───────────────────────────────────────────── */
+  .field {
+    @apply w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-slate-600
+           bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent
+           transition-all duration-150;
+  }
+  .field-label {
+    @apply block text-xs font-semibold text-gray-500 dark:text-slate-400 mb-1 uppercase tracking-wide;
+  }
+
+  /* ─── Modal ─────────────────────────────────────────────────── */
+  .modal-backdrop {
+    @apply fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+  .modal-panel {
+    @apply bg-white dark:bg-surface-dark rounded-2xl shadow-2xl w-full flex flex-col max-h-[90vh];
+  }
+  .modal-header {
+    @apply flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-slate-700;
+  }
+  .modal-body {
+    @apply px-6 py-5 overflow-y-auto flex-1;
+  }
+  .modal-footer {
+    @apply flex justify-end gap-3 px-6 py-4 border-t border-gray-100 dark:border-slate-700;
+  }
+
+  /* ─── Sidebar nav link ──────────────────────────────────────── */
+  .side-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-white/70 hover:text-white hover:bg-white/10 transition-all duration-150;
+  }
+  .side-link.active {
+    @apply text-white bg-brand/80 shadow-sm;
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.modal-panel {
+  animation: slideUp 0.18s ease-out;
+}
